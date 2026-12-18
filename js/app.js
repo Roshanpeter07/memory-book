@@ -78,17 +78,33 @@ import './renderers/gallery.js';
       const journeyData = await res.json();
       if (token !== routeToken) return;
 
-      const renderer = getRenderer(entry.type);
+      let renderer = getRenderer(entry.type);
+      if (entry.viewFile) {
+        const mod = await import(`../${entry.viewFile}`);
+        if (token !== routeToken) return;
+        renderer = mod.default || mod.render || renderer;
+      }
+
       if (!renderer) {
         appRoot.replaceChildren(el('p', {
           class: 'noscript',
-          text: `No renderer registered for journey type "${entry.type}".`
+          text: `No renderer found for journey "${entry.id}" (type: "${entry.type}").`
         }));
         return;
       }
 
+      let styleLink = null;
+      if (entry.styleFile) {
+        styleLink = el('link', { rel: 'stylesheet', href: entry.styleFile });
+        document.head.append(styleLink);
+      }
+
       appRoot.replaceChildren();
-      currentCleanup = renderer(appRoot, journeyData, entry) || null;
+      const cleanupView = renderer(appRoot, journeyData, entry) || null;
+      currentCleanup = () => {
+        cleanupView && cleanupView();
+        styleLink && styleLink.remove();
+      };
     } catch (err) {
       console.error(err);
       if (token !== routeToken) return;

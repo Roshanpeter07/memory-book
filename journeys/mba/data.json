@@ -629,7 +629,7 @@
       "media": [
         {
           "type": "image",
-          "src": "assets/photos/Ros&Nav.JPG",
+          "src": "journeys/mba/photos/Ros&Nav.JPG",
           "caption": "Naveen & Roshan at Great Lakes"
         }
       ]
@@ -653,7 +653,7 @@
       "media": [
         {
           "type": "image",
-          "src": "assets/photos/Rishi.JPG",
+          "src": "journeys/mba/photos/Rishi.JPG",
           "caption": "Rishi at IRMA"
         }
       ],
@@ -677,7 +677,7 @@
       "media": [
         {
           "type": "image",
-          "src": "assets/photos/Rithvik.JPG",
+          "src": "journeys/mba/photos/Rithvik.JPG",
           "caption": "Rithvik at IIM Trichy"
         }
       ],
@@ -710,7 +710,7 @@
       "media": [
         {
           "type": "image",
-          "src": "assets/photos/Shailesh.JPG",
+          "src": "journeys/mba/photos/Shailesh.JPG",
           "caption": "Shailesh at SIBM Pune"
         }
       ],

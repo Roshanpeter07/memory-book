@@ -13,8 +13,8 @@
       "dateRange": "2017 – 2026",
       "badge": "Timeline & Map",
       "accent": "#9f1239",
-      "coverPhoto": "assets/photos/Ros&Nav.JPG",
-      "dataFile": "data/mba.json"
+      "coverPhoto": "journeys/mba/photos/Ros&Nav.JPG",
+      "dataFile": "journeys/mba/data.json"
     }
   ]
 }
