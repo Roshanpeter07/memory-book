@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MBA Panrom — Our Journey</title>
+  <meta name="description" content="A memory book of five SSN Mechanical friends: from CAT prep to B-school, internships and final placements.">
+  <meta name="theme-color" content="#f3ead8">
+  <meta property="og:title" content="MBA Panrom — Our Journey">
+  <meta property="og:description" content="Five friends. One CAT dream. Every chapter since.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239f1239'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='%23fff' font-family='Georgia' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="cover" id="top">
+    <div class="cover__paper">
+      <p class="cover__kicker">A memory book</p>
+      <h1 class="cover__title">MBA <em>Panrom</em></h1>
+      <p class="cover__tagline" id="tagline"></p>
+      <ul class="cover__crew" id="cover-crew" aria-label="The five friends"></ul>
+      <p class="cover__meta">SSN College of Engineering · Mechanical · Batch 2017–2021</p>
+      <a class="cover__cue" href="#crew">Open the book <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="crew" id="crew" aria-labelledby="crew-title">
+      <div class="wrap">
+        <p class="eyebrow">The crew</p>
+        <h2 id="crew-title" class="section-title">Five friends, five paths</h2>
+        <p class="section-lede">Where each of us ended up, before we scroll back to how we got there.</p>
+        <div class="crew__grid" id="crew-grid"></div>
+      </div>
+    </section>
+
+    <section class="book" id="book" aria-label="Timeline">
+      <aside class="mapcol" aria-label="Map of our journey">
+        <div class="mapcard">
+          <div class="mapcard__head">
+            <div class="stamp" id="map-date" aria-live="polite">
+              <span class="stamp__big">—</span><span class="stamp__small"></span>
+            </div>
+            <p class="mapcard__chapter" id="map-chapter"></p>
+          </div>
+          <svg id="map" class="map" viewBox="0 0 580 630" role="img" aria-label="Map of India showing where each friend moved over time" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <filter id="paperShadow" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#3b2a14" flood-opacity=".25"/>
+              </filter>
+            </defs>
+            <g id="map-land"></g>
+            <g id="map-trails"></g>
+            <g id="map-places"></g>
+            <g id="map-pins"></g>
+          </svg>
+          <ul class="legend" id="legend" aria-label="Where everyone is right now"></ul>
+        </div>
+      </aside>
+
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="finale" id="finale" aria-labelledby="finale-title">
+      <div class="wrap">
+        <p class="eyebrow">28 Nov 2026</p>
+        <h2 id="finale-title" class="section-title">Where we are now</h2>
+        <p class="section-lede">From one chat in Sep 2024 to five cities across India. The book is still being written.</p>
+        <div class="paths" id="paths"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with love, memes and a lot of voice calls.</p>
+    <a href="#top">Back to the cover ↑</a>
+  </footer>
+
+  <noscript><p class="noscript">This memory book needs JavaScript to draw the map and timeline.</p></noscript>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
