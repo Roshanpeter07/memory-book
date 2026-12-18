@@ -1,0 +1,20 @@
+{
+  "site": {
+    "kicker": "Our collection",
+    "title": "Memory Book",
+    "tagline": "Trips, milestones, and chapters worth keeping."
+  },
+  "journeys": [
+    {
+      "id": "mba",
+      "type": "timeline-map",
+      "title": "MBA Panrom",
+      "tagline": "Five friends. One CAT dream. Every chapter since.",
+      "dateRange": "2017 – 2026",
+      "badge": "Timeline & Map",
+      "accent": "#9f1239",
+      "coverPhoto": "assets/photos/Ros&Nav.JPG",
+      "dataFile": "data/mba.json"
+    }
+  ]
+}

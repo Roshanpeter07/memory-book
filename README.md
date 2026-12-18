@@ -1,36 +1,26 @@
-# MBA Panrom — memory book
+# Memory Book
 
-A static, dependency-free, infinite-scroll timeline: sticky India map + dated chapters. Hosts as-is on GitHub Pages.
+A static, dependency-free collection of interactive memory books. Hosts as-is on GitHub Pages with hash-based routing (`#/` for the home page, `#/<id>` for each journey).
 
 ## Structure
-- `index.html` — page skeleton
+- `index.html` — page shell + top navigation bar
 - `css/styles.css` — all styling (tokens at the top)
-- `js/app.js` — renders `data/data.json`, drives the map from scroll position
-- `data/data.json` — **all content**: members, places, chapters, events
-- `assets/photos/` — put your photos and videos here
-
-## Deploy on GitHub Pages
-1. Create a repo (e.g. `mba-pantom`) and upload everything in this folder.
-2. Repo → Settings → Pages → Source: *Deploy from a branch* → `main` / root.
-3. Open `https://<your-username>.github.io/mba-pantom/`.
+- `js/app.js` — hash router, home page, and journey dispatcher
+- `js/registry.js` — pluggable journey-type registry
+- `js/dom.js` — shared DOM, SVG, date, and media helpers
+- `js/renderers/` — one renderer per journey pattern:
+  - `timeline-map.js` (`type: "timeline-map"`) — cover, crew cards, sticky India map + scroll-driven chapters, finale
+  - `trip.js` (`type: "trip"`) — cover + chapter/day-by-day timeline without a map
+  - `gallery.js` (`type: "gallery"`) — photo-first polaroid grid
+- `data/journeys.json` — manifest of all journeys shown on the home page
+- `data/mba.json` — content for the **MBA Panrom** journey
+- `assets/photos/` — photos and videos
 
 ## Preview locally
 `python3 -m http.server` in this folder, then open http://localhost:8000
-(Opening `index.html` by double-click will not work, because the page fetches `data/data.json`.)
+(Opening `index.html` directly from disk will not work, because the page fetches JSON and ES modules.)
 
-## Add photos or videos to an event
-Copy the file into `assets/photos/`, then fill that event's `media` in `data.json`:
-
-    "media": [
-      { "type": "image", "src": "assets/photos/cat-day.jpg", "caption": "Post-exam chai" },
-      { "type": "video", "src": "assets/photos/fengal.mp4", "poster": "assets/photos/fengal.jpg", "caption": "Chennai in the dark" }
-    ]
-
-Tips: resize photos to ~1600px wide, keep videos short (under ~20 MB) for fast loading on phones.
-
-## Add or fix an event
-Add an object to `events` (order does not matter, the page sorts by `date`):
-`id`, `date` (YYYY-MM-DD), optional `precision` (`day` | `month` | `year`) or `label` (e.g. `["Spring","2025"]`),
-`chapter`, `title`, `text`, optional `quote`, `tags`, `media`, and `moves` (e.g. `{"rishi": "anand"}`) to move a pin on the map.
-New cities go in `places` with `lat`/`lon`.
-Events with a `verify` field have approximate dates; fix them and delete the field.
+## Add a new journey
+1. Create a JSON file in `data/` (e.g. `data/goa-2026.json`).
+2. Add an entry to `journeys` in `data/journeys.json` with `id`, `type` (`timeline-map`, `trip`, or `gallery`), `title`, `tagline`, `dateRange`, `badge`, optional `coverPhoto` / `accent`, and `dataFile`.
+3. To support a brand-new journey layout, create a renderer in `js/renderers/<your-type>.js`, call `registerJourney('<your-type>', renderFn)`, and import it in `js/app.js`.

@@ -1,9 +1,23 @@
 {
   "meta": {
-    "title": "MBA Panrom",
+    "title": "MBA",
     "tagline": "Five friends. One CAT dream. Every chapter since.",
     "description": "A memory book of five SSN Mechanical friends: from CAT prep to B-school, internships and final placements.",
-    "since": "17 Sep 2024"
+    "since": "17 Sep 2024",
+    "kicker": "A memory book",
+    "titleEm": "Panrom",
+    "subtitle": "SSN College of Engineering · Mechanical · Batch 2017–2021",
+    "cue": "Open the book",
+    "crewEyebrow": "The crew",
+    "crewTitle": "Five friends, five paths",
+    "crewLede": "Where each of us ended up, before we scroll back to how we got there.",
+    "mapStartBig": "2017",
+    "mapStartSmall": "",
+    "mapStartChapter": "Where we started",
+    "finaleEyebrow": "28 Nov 2026",
+    "finaleTitle": "Where we are now",
+    "finaleLede": "From one chat in Sep 2024 to five cities across India. The book is still being written.",
+    "footerNote": "Made with love, memes and a lot of voice calls."
   },
   "members": [
     {
